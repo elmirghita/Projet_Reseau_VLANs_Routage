@@ -1,0 +1,69 @@
+=====================================
+Configuration du Switch S2
+Projet : Reseau Segmenté avec VLANs
+=====================================
+
+
+Hostname : S2
+
+
+====================================
+        Création des VLANs
+====================================
+
+vlan 10
+exit
+vlan 20
+exit
+vlan 30
+exit
+vlan 50
+exit
+vlan 60
+exit
+
+====================================
+    Configuration des ports d'accès
+====================================
+
+int f0/1
+    switchport access vlan 10
+
+int f0/6
+    switchport access vlan 20
+
+int f0/10
+    switchport access vlan 30
+
+====================================
+    Configuration EtherChannel (LACP)
+====================================
+
+int range f0/20-22
+    switchport mode trunk
+    switchport trunk allowed vlan 1-255
+    switchport trunk native vlan 50
+
+int range f0/20-21
+    switchport mode trunk
+    switchport trunk native vlan 50
+    switchport trunk allowed vlan 1-255
+
+int port-channel 1
+    switchport trunk native vlan 50
+
+int range f0/20-21
+    channel-protocol lacp
+    channel-group 1 mode active
+
+====================================
+    Interface de gestion (SVI)
+====================================
+
+int vlan 60
+    ip addr 172.18.60.2 255.255.255.240
+    ip default-gateway 172.18.60.14
+
+====================================
+                Fin
+====================================

@@ -1,0 +1,55 @@
+enable
+Configuration terminal
+Hostname : S1
+
+
+====================================
+        Création des VLANs
+====================================
+
+vlan 10
+exit
+vlan 20
+exit
+vlan 30
+exit
+vlan 50
+exit
+vlan 60
+exit
+
+====================================
+    Configuration des ports d'accès
+====================================
+
+int range f0/1-5
+    switchport access vlan 10
+
+int range f0/6-9
+    switchport access vlan 20
+
+int range f0/10-15
+    switchport access vlan 30
+
+====================================
+    Configuration EtherChannel 
+====================================
+
+int port-channel 1
+    switchport trunk native vlan 50
+
+int range f0/20-21
+    channel-protocol lacp
+    channel-group 1 mode active
+
+====================================
+        Interface de gestion 
+====================================
+
+int vlan 60
+    ip addr 172.18.60.1 255.255.255.240
+    ip default-gateway 172.18.60.14
+
+====================================
+                Fin 
+====================================
